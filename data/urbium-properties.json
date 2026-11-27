@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastListFetchAt": "2026-11-03T08:55:20.840Z",
-  "lastSyncRunAt": "2026-11-03T08:57:18.593Z",
+  "lastListFetchAt": "2026-11-27T10:44:12.390Z",
+  "lastSyncRunAt": "2026-11-27T10:47:23.722Z",
   "properties": {
     "10078629": {
       "propertyId": "10078629",
@@ -13,8 +13,8 @@
       "urbiumLastModifiedRaw": "2026-10-30T15:39",
       "urbiumLastModified": "2026-10-30T15:39:00.000Z",
       "firstSeenAt": "2026-09-16T14:53:58.758Z",
-      "lastSeenInListAt": "2026-11-03T08:55:22.244Z",
-      "ourLastSyncedAt": "2026-11-03T08:55:22.244Z",
+      "lastSeenInListAt": "2026-11-27T10:44:13.059Z",
+      "ourLastSyncedAt": "2026-11-27T10:44:13.059Z",
       "contentHash": "sha256:5d3d1ad59a40e630e3098cc246ff6ed03e25b54f1cd2c6ce48fad3c0abdfef23",
       "title": "Rodinný dům 6+1 s terasou a zahradou Rožmitál pod Třemšínem",
       "price": 6790000,
@@ -119,8 +119,8 @@
       "urbiumLastModifiedRaw": "2026-10-16T09:05",
       "urbiumLastModified": "2026-10-16T09:05:00.000Z",
       "firstSeenAt": "2026-09-16T14:54:53.439Z",
-      "lastSeenInListAt": "2026-11-03T08:56:16.622Z",
-      "ourLastSyncedAt": "2026-11-03T08:56:16.622Z",
+      "lastSeenInListAt": "2026-11-27T10:45:22.440Z",
+      "ourLastSyncedAt": "2026-11-27T10:45:22.440Z",
       "contentHash": "sha256:e83e583472fa2303e9fd9886acbe4dc80d416f0f698811b2ff008e82080ad127",
       "title": "Rodinný dům s profesionální dílnou. Ideální pro podnikání, řemeslo i pohodlné rodinné bydlení",
       "price": 10489000,
@@ -315,8 +315,8 @@
       "urbiumLastModifiedRaw": "2026-07-01T11:31",
       "urbiumLastModified": "2026-07-01T11:31:00.000Z",
       "firstSeenAt": "2026-09-16T14:55:56.589Z",
-      "lastSeenInListAt": "2026-11-03T08:57:17.710Z",
-      "ourLastSyncedAt": "2026-11-03T08:57:17.710Z",
+      "lastSeenInListAt": "2026-11-27T10:46:17.717Z",
+      "ourLastSyncedAt": "2026-11-27T10:46:17.717Z",
       "contentHash": "sha256:1da8bd1985c02b1aad31b04ef4e91cf618b75f3bbb16100f3733c00c28ea4c2c",
       "title": "Investice i budoucí mezonet na Smíchově 168m2",
       "price": 29850000,
@@ -608,6 +608,52 @@
           "sourceUrl": "https://www.eurobydleni.cz/rozhrani/uploads/company/6446/10181785/1788341831_ydUPvc9LA1.jpg",
           "localPath": "images/nemovitosti/10181785/31.jpg",
           "hash": "sha256:b364581078afc3b28c4d1c7a6278f064cc56760b058099f02a9937ed6f2c885f"
+        }
+      ],
+      "videos": []
+    },
+    "10224500": {
+      "propertyId": "10224500",
+      "slug": "stavebni-pozemek-v-tchorovicich-u-blatne",
+      "pageFile": "nemovitost-stavebni-pozemek-v-tchorovicich-u-blatne-10224500.html",
+      "url": "/nemovitost-stavebni-pozemek-v-tchorovicich-u-blatne-10224500.html",
+      "ourStatus": "active",
+      "urbiumStatusRaw": "Aktivní",
+      "urbiumLastModifiedRaw": "2026-11-20T13:54",
+      "urbiumLastModified": "2026-11-20T13:54:00.000Z",
+      "firstSeenAt": "2026-11-27T10:47:22.135Z",
+      "lastSeenInListAt": "2026-11-27T10:47:22.135Z",
+      "ourLastSyncedAt": "2026-11-27T10:47:22.135Z",
+      "contentHash": "sha256:3612127b70345644927d8ed2c2296309aaabc4802b000a38dfc05f211e4b2d56",
+      "title": "Stavební pozemek v Tchořovicích u Blatné",
+      "price": 1120000,
+      "priceDisplay": "1 120 000 Kč",
+      "location": "Tchořovice",
+      "address": "Parcela 2164/2, Tchořovice",
+      "area": null,
+      "layout": "",
+      "propertyType": "Pozemek, bydlení",
+      "description": "Vlastní dům, zahrada a otevřená krajina na dosah. V Tchořovicích na Blatensku nabízím rohový pozemek o celkové výměře 905 m², při okraji stávající zástavby. Tvoří jej dvě navazující parcely, které se prodávají společně a spoluvlastnický podíl na pozemcích přístupové cesty č. 2168/1 a 2165/1.\n\nPro plochy smíšené obytné územní plán připouští výstavbu rodinného domu, například s jedním nadzemním podlažím a obytným podkrovím, i doplňkové stavby, jako je garáž nebo sklad zahradního nářadí. V navrženém zastavitelném území stanovuje maximální zastavitelnost 40 %. Konkrétní stavební záměr musí respektovat aktuální regulativy a podmínky příslušných úřadů.\n\nK dispozici je projektové řešení přístupové komunikace, vodovodu, kanalizace a veřejného osvětlení. Infrastruktura dosud není dokončená. Kupující musí počítat s finanční spoluúčastí na výstavbě společné přístupové komunikace; rozsah nákladů a podmínky realizace budou upřesněny při jednání.\n\nPodle informace stavebního úřadu bude možné požádat o povolení stavby rodinného domu po přípravě přístupové komunikace včetně potřebné infrastruktury a vydání povolení jejího předčasného užívání. Nebude tak nutné čekat na konečnou kolaudaci celé komunikace.\n\nTchořovice leží přibližně 5 km západně od Blatné, v krajině rybníků, polí a lesů. Okolí nabízí možnosti pro procházky, cyklovýlety i odpočinek v přírodě. Charakter obce dotvářejí Hořejší a Dolejší rybník a historická náves s kaplí sv. Václava.\n\nBlízká Blatná nabízí širší občanskou vybavenost. Silnice I/20, která obcí prochází, zajišťuje spojení směrem na Plzeň a České Budějovice. V blízkosti pozemku se nachází také areál bývalého záložního letiště Tchořovice, využívaný k pořádání různých akcí.\n\nZaujalo vás toto místo? Zavolejte mi pro další informace.",
+      "images": [
+        {
+          "sourceUrl": "https://www.eurobydleni.cz/rozhrani/uploads/company/6446/10224500/1795178992_0pZXmqfKRF.jpg",
+          "localPath": "images/nemovitosti/10224500/01.jpg",
+          "hash": "sha256:c03ff17af517cfd8c5fb06ea5f5d844be2c0eb3c4e5949049764b94accfdeed1"
+        },
+        {
+          "sourceUrl": "https://www.eurobydleni.cz/rozhrani/uploads/company/6446/10224500/1795179097_SuV2WqPrGT.jpg",
+          "localPath": "images/nemovitosti/10224500/02.jpg",
+          "hash": "sha256:09dd7cfcd6d3ee9940b12c5322a9a979824eddb4abf45f5e17aca00b7eeb413b"
+        },
+        {
+          "sourceUrl": "https://www.eurobydleni.cz/rozhrani/uploads/company/6446/10224500/1795178955_9JYdeR2Ac5.jpg",
+          "localPath": "images/nemovitosti/10224500/03.jpg",
+          "hash": "sha256:f9e38526e0b3756f943d41eee8750b94750a3cab834ab68df27774e5790662c6"
+        },
+        {
+          "sourceUrl": "https://www.eurobydleni.cz/rozhrani/uploads/company/6446/10224500/1795179188_VMExOAefQ4.jpg",
+          "localPath": "images/nemovitosti/10224500/04.jpg",
+          "hash": "sha256:ef2d8f2916a7f5c2f763d1d8754180326c7f176d11a9e9d10bfe27074f12a36f"
         }
       ],
       "videos": []
