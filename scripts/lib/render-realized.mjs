@@ -15,30 +15,22 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
-function shortDescription(description, max = 140) {
-  const text = String(description || "").replace(/\s+/g, " ").trim();
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
-}
-
-function cardHtml(property) {
+function rowHtml(property) {
   const photo = property.images[0];
   const photoSrc = photo ? photo.localPath : PLACEHOLDER_IMAGE;
   const typeLabel = property.propertyType || "Nemovitost";
-  const areaLabel = property.area ? `${typeLabel} · ${property.area} m²` : typeLabel;
+  const detail = [property.location, property.area ? `${typeLabel} · ${property.area} m²` : typeLabel]
+    .filter(Boolean)
+    .join(" · ");
 
-  return `        <a class="listing-card" href="${property.url.replace(/^\//, "")}">
-          <div class="listing-card__media">
-            <img src="${photoSrc}" alt="${escapeHtml(property.title)}" width="1024" height="768" loading="lazy" />
-            <span class="listing-tag is-sold">Realizováno</span>
+  return `        <a class="realized-row" href="${property.url.replace(/^\//, "")}">
+          <img src="${photoSrc}" alt="${escapeHtml(property.title)}" width="1024" height="768" loading="lazy" />
+          <div class="realized-row__main">
+            <h3>${escapeHtml(property.title)}</h3>
+            <p>${escapeHtml(detail)}</p>
           </div>
-          <div class="listing-card__body">
-            <p class="listing-card__loc">${escapeHtml(property.location || "")}</p>
-            <h3 class="listing-card__title">${escapeHtml(property.title)}</h3>
-            <p class="listing-card__desc">${escapeHtml(shortDescription(property.description))}</p>
-            <div class="listing-card__meta"><span>${escapeHtml(areaLabel)}</span><span>${escapeHtml(property.priceDisplay || "Cena na vyžádání")}</span></div>
-          </div>
+          <span class="realized-row__price">${escapeHtml(property.priceDisplay || "Cena na vyžádání")}</span>
+          <span class="listing-tag is-sold">Realizováno</span>
         </a>`;
 }
 
@@ -46,12 +38,11 @@ function sectionHtml(realized) {
   return `  <section class="section section--alt" id="realizace">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Realizované obchody</span>
         <h2 class="section-title">Nemovitosti, které jsem už úspěšně prodala nebo pronajala.</h2>
       </div>
 
-      <div class="grid grid--3">
-${realized.map(cardHtml).join("\n\n")}
+      <div class="realized-list">
+${realized.map(rowHtml).join("\n\n")}
       </div>
     </div>
   </section>`;
