@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isReserved, descriptionWithoutReservedPrefix } from "./status.mjs";
 import { SITE_BASE_URL, PLACEHOLDER_IMAGE } from "../config.mjs";
 
 const TEMPLATE_PATH = new URL("../templates/property.html", import.meta.url).pathname;
@@ -121,11 +122,11 @@ export async function renderPropertyPage(property) {
     JSONLD: buildJsonLd(property),
     LOCATION: escapeHtml(property.location || ""),
     PRICE_DISPLAY: escapeHtml(property.priceDisplay || "Cena na vyžádání"),
-    STATUS_BADGE_MODIFIER: STATUS_BADGE_MODIFIERS[property.ourStatus] ?? "",
-    STATUS_LABEL: STATUS_LABELS[property.ourStatus] ?? "V nabídce",
+    STATUS_BADGE_MODIFIER: isReserved(property) ? " is-reserved" : STATUS_BADGE_MODIFIERS[property.ourStatus] ?? "",
+    STATUS_LABEL: isReserved(property) ? "Rezervováno" : STATUS_LABELS[property.ourStatus] ?? "V nabídce",
     MAP_QUERY: encodeURIComponent(addressForMap),
     ADDRESS: escapeHtml(addressForMap),
-    DESCRIPTION_PARAGRAPHS: paragraphsHtml(property.description),
+    DESCRIPTION_PARAGRAPHS: paragraphsHtml(descriptionWithoutReservedPrefix(property)),
     AREA_META: escapeHtml(
       property.area ? `${property.area} m²${property.layout ? ` (${property.layout})` : ""}` : property.layout || "Plocha na vyžádání"
     ),

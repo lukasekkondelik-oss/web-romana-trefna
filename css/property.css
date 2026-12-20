@@ -35,6 +35,10 @@
   color: #fff;
 }
 
+.property-badge--status.is-reserved {
+  background: var(--accent-dark);
+}
+
 .property-badge--status.is-sold {
   background: var(--ink-soft);
 }

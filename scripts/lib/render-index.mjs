@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isReserved, descriptionWithoutReservedPrefix } from "./status.mjs";
 import { INDEX_HTML, LISTINGS_MARKER_START, LISTINGS_MARKER_END, PLACEHOLDER_IMAGE, MAX_HOMEPAGE_CARDS } from "../config.mjs";
 
 function escapeHtml(str = "") {
@@ -19,18 +20,19 @@ function shortDescription(description, max = 140) {
 function cardHtml(property) {
   const photo = property.images[0];
   const photoSrc = photo ? photo.localPath : PLACEHOLDER_IMAGE;
+  const reserved = isReserved(property);
   const typeLabel = property.propertyType || "Nemovitost";
   const areaLabel = property.area ? `${typeLabel} · ${property.area} m²` : typeLabel;
 
   return `        <a class="listing-card" href="${property.url.replace(/^\//, "")}">
           <div class="listing-card__media">
             <img src="${photoSrc}" alt="${escapeHtml(property.title)}" width="1024" height="768" loading="lazy" />
-            <span class="listing-tag">V nabídce</span>
+            <span class="listing-tag${reserved ? " is-reserved" : ""}">${reserved ? "Rezervováno" : "V nabídce"}</span>
           </div>
           <div class="listing-card__body">
             <p class="listing-card__loc">${escapeHtml(property.location || "")}</p>
             <h3 class="listing-card__title">${escapeHtml(property.title)}</h3>
-            <p class="listing-card__desc">${escapeHtml(shortDescription(property.description))}</p>
+            <p class="listing-card__desc">${escapeHtml(shortDescription(descriptionWithoutReservedPrefix(property)))}</p>
             <div class="listing-card__meta"><span>${escapeHtml(areaLabel)}</span><span>${escapeHtml(property.priceDisplay || "Cena na vyžádání")}</span></div>
           </div>
         </a>`;
