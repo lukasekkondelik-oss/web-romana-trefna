@@ -14,7 +14,7 @@
 
   /* Text */
   --ink: #1b1710;
-  --ink-soft: #6b6152;
+  --ink-soft: #62584a;
   --on-navy: #f5f1e4;
   --on-navy-soft: #beb49a;
 
@@ -1141,6 +1141,29 @@ h2.section-title {
     font-size: 0.8rem;
   }
 
+
+  .header-phone span {
+    display: none;
+  }
+
+  .wizard__options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wizard__params.is-active {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+}
+
+@media (max-width: 1000px) {
   .site-header .container {
     position: relative;
     flex-wrap: wrap;
@@ -1170,26 +1193,6 @@ h2.section-title {
 
   .nav-toggle {
     display: block;
-  }
-
-  .header-phone span {
-    display: none;
-  }
-
-  .wizard__options {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .wizard__params.is-active {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section {
-    padding: 64px 0;
   }
 }
 
@@ -1713,4 +1716,25 @@ h2.section-title {
   .testimonial-feature {
     padding-left: 20px;
   }
+}
+
+/* ==========================================================================
+   Etapa 5: přístupnost – viditelný fokus z klávesnice
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
+.section--forest a:focus-visible,
+.section--forest button:focus-visible,
+.site-footer a:focus-visible,
+.cookie-banner button:focus-visible,
+.property-contact a:focus-visible {
+  outline-color: var(--accent-light);
 }
