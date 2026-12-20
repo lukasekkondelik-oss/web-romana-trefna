@@ -4,7 +4,7 @@
 }
 
 .property-title {
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
   max-width: 780px;
 }
 
@@ -54,9 +54,8 @@
 .property-map {
   position: relative;
   aspect-ratio: 16/9;
-  border-radius: var(--radius);
+  border-radius: var(--radius-media);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
 }
 
 .property-map iframe {
@@ -104,9 +103,8 @@
 .property-photo {
   position: sticky;
   top: 96px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-media);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
 }
 
 .property-photo .media-placeholder__fallback {

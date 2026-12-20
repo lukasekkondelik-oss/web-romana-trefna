@@ -1,25 +1,27 @@
 /* ==========================================================================
    Romana Reality — design tokens & base styles
-   Brand: cream + deep navy + bold terracotta accent (bolder version of the
-   original muted palette, same hue family)
+   Paleta: Papír + Inkoust (z tištěných materiálů), Bronz a Zlato (logo),
+   Les a Šalvěj (krajina Brd a Třemšína). Písmo: Newsreader + Hanken Grotesk.
    ========================================================================== */
 
 :root {
   /* Backgrounds — matches the client's printed materials (cedule/banner) */
-  --cream: #f8f4e9;
+  --cream: #f6f0e0; /* Papír */
   --cream-2: #efe7d2;
-  --navy: #141109;
+  --navy: #1b1710; /* Inkoust */
   --navy-2: #1e1a10;
   --navy-3: #2b2416;
 
   /* Text */
-  --ink: #1c1912;
+  --ink: #1b1710;
   --ink-soft: #6b6152;
   --on-navy: #f5f1e4;
   --on-navy-soft: #beb49a;
 
   /* Accent — the client's brand gold, sampled from her print logo */
-  --accent: #b0913f;
+  --forest: #2e3b2f; /* Les */
+  --sage: #dcdfcf; /* Šalvěj */
+  --accent: #b0913f; /* Zlato: jen plochy a ozdoby */
   --accent-dark: #7a5f1f; /* text na světlém pozadí, kontrast min. 4,5:1 */
   --accent-light: #d3b876;
   --accent-glow: rgba(176, 145, 63, 0.3);
@@ -27,13 +29,14 @@
   /* Structure */
   --border: #e2d7b8;
   --border-dark: #3a3320;
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow: 0 20px 45px -20px rgba(20, 17, 9, 0.4);
-  --shadow-sm: 0 8px 20px -10px rgba(20, 17, 9, 0.22);
+  --radius: 6px; /* karty, formuláře */
+  --radius-sm: 4px;
+  --radius-media: 12px; /* fotografie */
+  --shadow: 0 18px 40px -22px rgba(27, 23, 16, 0.45); /* jen plovoucí prvky: cookie, fotografie */
+  --shadow-sm: 0 8px 20px -12px rgba(27, 23, 16, 0.3); /* jen rozbalené menu */
 
-  --font-serif: "Poppins", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --container: 1180px;
 }
@@ -51,7 +54,8 @@ body {
   font-family: var(--font-sans);
   color: var(--ink);
   background: var(--cream);
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -67,14 +71,23 @@ a {
 
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
-  line-height: 1.15;
+  line-height: 1.12;
   margin: 0;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+h3, h4 {
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
 }
 
 p {
   margin: 0;
+}
+
+main p {
+  max-width: 68ch;
 }
 
 ul {
@@ -108,16 +121,16 @@ button {
 }
 
 .section--alt {
-  background: var(--cream-2);
+  background: var(--sage);
+  --border: #c3c9b1; /* dělicí linky a rámečky na šalvěji */
 }
 
+/* Krátký řádek nad údajem (např. lokalita u nemovitosti) */
 .eyebrow {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--accent-dark);
   margin-bottom: 14px;
 }
@@ -127,7 +140,7 @@ button {
 }
 
 h2.section-title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
   max-width: 720px;
 }
 
@@ -164,23 +177,17 @@ h2.section-title {
   font-size: 0.95rem;
   font-weight: 600;
   border: 1px solid transparent;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
   white-space: nowrap;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
 }
 
 .btn--primary {
   background: var(--ink);
   color: var(--cream);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn--primary:hover {
-  background: #100c08;
-  box-shadow: 0 10px 24px -8px var(--accent-glow);
+  background: #000;
 }
 
 .btn--outline {
@@ -197,8 +204,8 @@ h2.section-title {
 }
 
 .btn--outline:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
   color: #fff8ee;
 }
 
@@ -209,12 +216,12 @@ h2.section-title {
 
 .btn--accent {
   background: var(--accent);
-  color: #fff8ee;
-  box-shadow: 0 12px 28px -10px var(--accent-glow);
+  color: var(--ink);
 }
 
 .btn--accent:hover {
   background: var(--accent-dark);
+  color: #fff8ee;
 }
 
 .btn--sm {
@@ -307,8 +314,8 @@ h2.section-title {
 }
 
 .brand__name {
-  font-family: var(--font-serif);
-  font-weight: 800;
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.1;
   letter-spacing: 0.06em;
@@ -441,22 +448,20 @@ h2.section-title {
 
 .hero__eyebrow {
   color: var(--accent-dark);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 0.78rem;
+  font-weight: 600;
+  font-size: 1rem;
   margin-bottom: 18px;
   display: block;
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-size: clamp(2.7rem, 5vw, 4.1rem);
 }
 
 .hero h1 em {
   font-style: normal;
   color: var(--accent-dark);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .hero__lede {
@@ -499,7 +504,7 @@ h2.section-title {
 }
 
 .media-placeholder {
-  border-radius: var(--radius);
+  border-radius: var(--radius-media);
   overflow: hidden;
   box-shadow: var(--shadow);
   position: relative;
@@ -585,13 +590,11 @@ h2.section-title {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 30px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .card:hover {
-  box-shadow: var(--shadow-sm);
-  border-color: var(--accent-light);
-  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .card--cta {
@@ -660,7 +663,7 @@ h2.section-title {
 }
 
 .about h2 {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-size: clamp(2.1rem, 3.5vw, 2.9rem);
 }
 
 .about p {
@@ -682,7 +685,7 @@ h2.section-title {
 }
 
 .valuation h2 {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-size: clamp(2.1rem, 3.5vw, 2.9rem);
 }
 
 .valuation p.lede {
@@ -711,7 +714,6 @@ h2.section-title {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 32px;
-  box-shadow: var(--shadow-sm);
 }
 
 .wizard__head {
@@ -721,8 +723,6 @@ h2.section-title {
   font-size: 0.8rem;
   color: var(--ink-soft);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .wizard__progress {
@@ -764,7 +764,7 @@ h2.section-title {
   padding: 16px 12px;
   text-align: center;
   font-size: 0.92rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   transition: border-color 0.15s, background 0.15s;
 }
 
@@ -857,7 +857,7 @@ h2.section-title {
 
 .process-head h2 {
   color: var(--on-navy);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
 }
 
 .process-head p {
@@ -911,13 +911,11 @@ h2.section-title {
   overflow: hidden;
   border: 1px solid var(--border);
   background: #fff;
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .listing-card:hover {
-  box-shadow: var(--shadow-sm);
-  border-color: var(--accent-light);
-  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .listing-card__media {
@@ -943,11 +941,9 @@ h2.section-title {
   left: 14px;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-dark);
   color: #fff;
 }
 
@@ -991,7 +987,6 @@ h2.section-title {
   font-weight: 600;
   padding: 6px 12px;
   border-radius: 999px;
-  box-shadow: var(--shadow-sm);
 }
 
 .listing-card__maplink:hover {
@@ -1039,7 +1034,7 @@ h2.section-title {
 
 .testimonial-feature blockquote {
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   line-height: 1.4;
   margin: 0 0 20px;
 }
@@ -1096,7 +1091,7 @@ h2.section-title {
 }
 
 .consult h2 {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-size: clamp(2.1rem, 3.5vw, 2.9rem);
 }
 
 .consult p.lede {
@@ -1152,7 +1147,7 @@ h2.section-title {
 }
 
 .faq h2 {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-size: clamp(2.1rem, 3.5vw, 2.9rem);
 }
 
 .faq p.lede {
@@ -1174,8 +1169,9 @@ h2.section-title {
   align-items: center;
   padding: 20px 0;
   text-align: left;
-  font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.05rem;
 }
 
 .faq-item__q svg {
@@ -1212,7 +1208,7 @@ h2.section-title {
 
 .final-cta h2 {
   color: var(--on-navy);
-  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-size: clamp(2.1rem, 3.5vw, 3rem);
   max-width: 620px;
 }
 
@@ -1268,9 +1264,8 @@ h2.section-title {
 
 .footer-col h4 {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--on-navy);
   margin-bottom: 18px;
 }
@@ -1406,7 +1401,7 @@ h2.section-title {
 }
 
 .legal-page h1 {
-  font-size: clamp(2rem, 3.5vw, 2.6rem);
+  font-size: clamp(2.2rem, 3.8vw, 3rem);
   margin-bottom: 10px;
 }
 
