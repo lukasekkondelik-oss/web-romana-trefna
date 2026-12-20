@@ -66,64 +66,56 @@
       Zpět na nabídku nemovitostí
     </a>
 
-    <span class="eyebrow">{{LOCATION}}</span>
+    <p class="property-location">{{LOCATION}}</p>
     <h1 class="property-title">{{TITLE}}</h1>
 
-    <div class="property-top">
-      <div>
-        <div class="property-badges">
-          <span class="property-badge property-badge--price">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
-            {{PRICE_DISPLAY}}
-          </span>
-          <span class="property-badge property-badge--status{{STATUS_BADGE_MODIFIER}}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-            {{STATUS_LABEL}}
-          </span>
-        </div>
+    <dl class="property-facts">
+      <div class="property-facts__item property-facts__item--price">
+        <dt>Cena</dt>
+        <dd>{{PRICE_DISPLAY}}</dd>
       </div>
-      <div class="property-map">
-        <iframe src="https://www.google.com/maps?q={{MAP_QUERY}}&output=embed" title="Mapa: {{ADDRESS}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <a class="listing-card__maplink" href="https://www.google.com/maps/search/?api=1&query={{MAP_QUERY}}" target="_blank" rel="noopener">
-          Mapy
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
+      <div class="property-facts__item">
+        <dt>Stav</dt>
+        <dd><span class="property-status{{STATUS_BADGE_MODIFIER}}">{{STATUS_LABEL}}</span></dd>
       </div>
-    </div>
+      <div class="property-facts__item">
+        <dt>Plocha</dt>
+        <dd>{{AREA_META}}</dd>
+      </div>
+      <div class="property-facts__item">
+        <dt>Adresa</dt>
+        <dd>{{ADDRESS}}</dd>
+      </div>
+    </dl>
 
-    <hr class="property-divider" />
+    <div class="property-gallery">
+      <img src="{{PHOTO_SRC}}" alt="{{PHOTO_ALT}}" width="1024" height="768" id="propertyMainPhoto" />
+{{THUMBNAILS}}
+    </div>
 
     <div class="property-content">
       <div class="property-text">
 {{DESCRIPTION_PARAGRAPHS}}
-        <div class="property-meta">
-          <span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-9-10a5 5 0 1 1 9-4 5 5 0 1 1 9 4c-2 3.9-9 10-9 10Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            {{ADDRESS}}
-          </span>
-          <span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
-            {{AREA_META}}
-          </span>
-        </div>
       </div>
 
-      <div class="property-photo">
-        <img src="{{PHOTO_SRC}}" alt="{{PHOTO_ALT}}" width="1024" height="768" loading="lazy" id="propertyMainPhoto" />
-{{THUMBNAILS}}
-      </div>
-    </div>
-
-    <div class="property-cta">
-      <div>
-        <h3>Máte zájem o prohlídku?</h3>
+      <aside class="property-contact">
+        <h2>Máte zájem o prohlídku?</h2>
         <p>Ozvěte se mi pro bližší informace, podklady k nemovitosti nebo sjednání termínu.</p>
-      </div>
-      <div class="property-cta__actions">
         <a class="btn btn--accent" href="tel:+420720347693">Zavolat Romaně</a>
         <a class="btn btn--outline" href="mailto:romana@romanareality.cz?subject={{MAILTO_SUBJECT}}">Napsat e-mail</a>
-      </div>
+      </aside>
     </div>
+
+    <section class="property-where">
+      <h2>Kde se nemovitost nachází</h2>
+      <div class="property-map">
+        <iframe src="https://www.google.com/maps?q={{MAP_QUERY}}&output=embed" title="Mapa: {{ADDRESS}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="listing-card__maplink" href="https://www.google.com/maps/search/?api=1&query={{MAP_QUERY}}" target="_blank" rel="noopener">
+          Otevřít v Mapách
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </section>
   </div>
 </main>
 

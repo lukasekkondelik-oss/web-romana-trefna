@@ -1,85 +1,124 @@
-/* ---------- Property detail page ---------- */
+/* ---------- Detail nemovitosti ---------- */
 .property-main {
-  padding: 44px 0 96px;
+  padding: 40px 0 96px;
+}
+
+.property-location {
+  margin-top: 28px;
+  color: var(--accent-dark);
+  font-weight: 600;
 }
 
 .property-title {
-  font-size: clamp(2.1rem, 3.6vw, 3rem);
-  max-width: 780px;
+  margin-top: 6px;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  max-width: 900px;
 }
 
-.property-badges {
+/* Hlavní údaje na jednom místě */
+.property-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin: 22px 0;
+  gap: 18px 56px;
+  margin: 32px 0 36px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
-.property-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 20px;
+.property-facts dt {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.property-facts dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.property-facts__item--price dd {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.property-status {
+  display: inline-block;
+  padding: 4px 14px;
   border-radius: 999px;
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.property-badge--price {
-  background: var(--ink);
-  color: var(--cream);
-}
-
-.property-badge--status {
-  background: #2f8a4b;
-  color: #fff;
-}
-
-.property-badge--status.is-reserved {
   background: var(--accent-dark);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.property-badge--status.is-sold {
+.property-status.is-reserved {
+  background: var(--navy);
+}
+
+.property-status.is-sold {
   background: var(--ink-soft);
 }
 
-.property-top {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: start;
-  margin-bottom: 36px;
+/* Galerie */
+.property-gallery {
+  margin-bottom: 56px;
 }
 
-.property-map {
-  position: relative;
-  aspect-ratio: 16/9;
-  border-radius: var(--radius-media);
-  overflow: hidden;
-}
-
-.property-map iframe {
+#propertyMainPhoto {
   width: 100%;
-  height: 100%;
-  border: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+  cursor: zoom-in;
   display: block;
 }
 
-.property-map .listing-card__maplink {
-  top: 12px;
-  left: 12px;
+.property-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
 }
 
-.property-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 0 0 44px;
+.property-thumb {
+  flex: 0 0 104px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  background: var(--sage);
+  transition: border-color 0.2s ease;
 }
 
+.property-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.property-thumb:hover,
+.property-thumb:focus-visible {
+  border-color: var(--accent-dark);
+}
+
+.property-thumb.is-active {
+  border-color: var(--accent);
+}
+
+/* Popis a kontakt */
 .property-content {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 72px;
   align-items: start;
 }
 
@@ -100,145 +139,101 @@
   line-height: 1.6;
 }
 
-.property-photo {
-  position: sticky;
-  top: 96px;
-  border-radius: var(--radius-media);
-  overflow: hidden;
-}
-
-.property-photo .media-placeholder__fallback {
-  aspect-ratio: 4/5;
-}
-
-.property-photo img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .property-energy {
   margin-top: 4px;
   margin-bottom: 20px;
   font-size: 0.88rem;
   color: var(--ink-soft);
-  background: var(--cream-2);
-  border: 1px solid var(--border);
+  background: var(--sage);
   padding: 14px 18px;
   border-radius: var(--radius-sm);
 }
 
-.property-meta {
-  display: flex;
-  gap: 36px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-  color: var(--ink);
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.property-meta span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.property-meta svg {
-  color: var(--accent);
-}
-
-.property-cta {
-  margin-top: 48px;
+.property-contact {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 12px;
   background: var(--navy);
   color: var(--on-navy);
   border-radius: var(--radius);
-  padding: 36px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  padding: 30px 28px;
 }
 
-.property-cta h3 {
+.property-contact h2 {
   color: var(--on-navy);
-  font-size: 1.3rem;
-  margin-bottom: 6px;
+  font-size: 1.6rem;
 }
 
-.property-cta p {
+.property-contact p {
   color: var(--on-navy-soft);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
 }
 
-.property-cta__actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.property-cta .btn--outline {
+.property-contact .btn--outline {
   color: var(--on-navy);
-}
-
-.property-cta .btn--outline:hover {
-  color: var(--navy);
-}
-
-@media (max-width: 900px) {
-  .property-top,
-  .property-content {
-    grid-template-columns: 1fr;
-  }
-
-  .property-photo {
-    position: static;
-    order: -1;
-  }
-}
-
-/* ---------- Photo gallery ---------- */
-#propertyMainPhoto {
-  cursor: zoom-in;
-}
-
-.property-thumbs {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 8px;
-  padding: 10px;
-  background: #fff;
-}
-
-.property-thumb {
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  aspect-ratio: 4/3;
-  cursor: pointer;
-  background: var(--cream-2);
-  transition: border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.property-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.property-thumb:hover {
   border-color: var(--accent-light);
 }
 
-.property-thumb.is-active {
-  border-color: var(--accent);
+.property-contact .btn--outline:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--navy);
 }
 
+/* Mapa */
+.property-where {
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.property-where h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  margin-bottom: 24px;
+}
+
+.property-map {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  background: var(--sage);
+  border-radius: var(--radius-media);
+  overflow: hidden;
+}
+
+.property-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.property-map .listing-card__maplink {
+  top: 12px;
+  left: 12px;
+}
+
+@media (max-width: 900px) {
+  .property-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .property-contact {
+    position: static;
+  }
+
+  .property-map {
+    aspect-ratio: 4 / 3;
+  }
+
+  .property-facts {
+    gap: 16px 36px;
+  }
+}
+
+/* ---------- Lightbox ---------- */
 .lightbox {
   position: fixed;
   inset: 0;
