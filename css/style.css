@@ -20,7 +20,7 @@
 
   /* Accent — the client's brand gold, sampled from her print logo */
   --accent: #b0913f;
-  --accent-dark: #8a6f2e;
+  --accent-dark: #7a5f1f; /* text na světlém pozadí, kontrast min. 4,5:1 */
   --accent-light: #d3b876;
   --accent-glow: rgba(176, 145, 63, 0.3);
 
@@ -118,7 +118,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-dark);
   margin-bottom: 14px;
 }
 
@@ -1087,50 +1087,10 @@ h2.section-title {
   color: var(--ink-soft);
 }
 
-.testimonial-card {
-  position: relative;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 26px;
-  background: var(--cream);
-}
-
-.testimonial-card__avatar {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--accent-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.testimonial-card .testimonial-feature__quote-mark {
-  font-size: 1.6rem;
-  margin-bottom: 4px;
-}
-
-.testimonial-card p {
-  font-size: 0.94rem;
-  margin-bottom: 14px;
-}
-
-.testimonial-card cite {
-  display: block;
-  font-style: normal;
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-  margin-bottom: 10px;
-}
-
 /* ---------- Consultation / kontakt ---------- */
 .consult {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 860px);
   gap: 48px;
   align-items: flex-start;
 }
@@ -1143,6 +1103,16 @@ h2.section-title {
   color: var(--ink-soft);
   margin-top: 16px;
   max-width: 420px;
+}
+
+.consult > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+.consult > div > :not(.contact-option) {
+  grid-column: 1 / -1;
 }
 
 .contact-option {
@@ -1172,31 +1142,6 @@ h2.section-title {
 .contact-option span {
   color: var(--ink-soft);
   font-size: 0.88rem;
-}
-
-.booking-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.booking-card__head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--border);
-  font-weight: 600;
-}
-
-.booking-card__body {
-  padding: 60px 40px;
-  text-align: center;
-}
-
-.booking-card__body p {
-  color: var(--ink-soft);
-  margin-bottom: 22px;
 }
 
 /* ---------- FAQ ---------- */
@@ -1405,6 +1350,16 @@ h2.section-title {
   flex: 1 1 280px;
 }
 
+.cookie-banner .btn--outline {
+  color: var(--on-navy);
+  border-color: var(--accent-light);
+}
+
+.cookie-banner .btn--outline:hover {
+  background: var(--accent-light);
+  color: var(--navy);
+}
+
 .cookie-banner__actions {
   display: flex;
   gap: 10px;
@@ -1519,10 +1474,6 @@ h2.section-title {
     grid-template-columns: 1fr;
   }
 
-  .hero__media {
-    order: -1;
-  }
-
   .process-head {
     grid-template-columns: 1fr;
   }
@@ -1554,6 +1505,30 @@ h2.section-title {
 }
 
 @media (max-width: 720px) {
+  .consult > div {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar__claim,
+  .topbar__meta a:not([href^="tel:"]) {
+    display: none;
+  }
+
+  .topbar .container {
+    justify-content: center;
+  }
+
+  .cookie-banner {
+    padding: 16px 18px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .cookie-banner p {
+    font-size: 0.8rem;
+  }
+
   .site-header .container {
     position: relative;
     flex-wrap: wrap;
